@@ -1,0 +1,23 @@
+Anleitung Todo_app
+
+Die Todo_app hat nach den öffnen mehrere menü punkte:
+Durch das Menü naviegiert man in dem man die Kennungsziffer eingibt und mit enter bestätigt.
+
+1. aufgaben hinzufügen: 
+Wenn man im menü durch durch drücken der 1 in die funktion aufgabe hinzufügen navigiert, wird man abgefragt welche aufgabe hinzugügt werden soll(Titel oder beschreibung der aufgaben einfügen) im anschluss wird abgefragt welche deadline festgesetzt werden soll. Nach eingabe des gewünschten Datums wird die aufgabe der liste hinzugefügt.
+
+2. augabe anzeigen:
+Durch das eingeben der ziffer 2 Werden die aufgaben angezeigt.
+
+3. Aufgaben abhacken:
+Mit der eingabe der drei, fragt das programm welche gewünschte aufgabe als erledigt makiert werden soll. nach der Eingabe der nummer wird gewünschte aufgabe mit einen X makiert. 
+
+4. Aufgabe löschen: 
+mit der 4 navigiert man in die Funktion löschen der Aufgaben. es werden zu beginn die liste der aufgaben angezeigt zu einer besseren orientierung und möglichkeit gwünschte aufgabe heraus zu suchen und die aufgabennummer einzu tippen. nach bestätigen der eingabe mit enter wird erneut die aktuelle liste angezeigt und die anfrage bigennt von neuem. mann kann nun die nächste aufgaben-nr. eingeben wenn noch weitere aufgaben gelöscht werden sollen. möchte mann hingegen nicht mehr löschen kann man die funktion mit der Ziffer 0 verlassen und ins menü zurück kehren.
+
+5. Anleitung aufrufen:
+Mit der Ziffer 5 kann man eine Kurzanleitung aufrufen für eine falls bei der steuerung des Programms hilfe benötigt wird.
+
+6. Programm beenden:
+mit der ziffer 5 beendet man das programm. nach beenden werden änderungen automatisch gespeichert. 
+  
