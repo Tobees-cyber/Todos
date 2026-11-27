@@ -225,25 +225,32 @@ void todos_delete(std::vector<ToDo>& todos) {
         std::cout << "Aufgabenliste ist leer!\n";
         return;
     }
-    show_todos(todos);
 
     std::size_t number;
 
-    std::cout << "Welche Aufgabe soll geloescht werden? ";
-    std::cin >> number;
+    while (true) {
+        show_todos(todos);
 
-    while (number != 0) {
+        std::cout << "\nWelche Aufgabe soll geloescht werden? ";
+        std::cout << "(0 = Abrechen)\n";
+        std::cin >> number;
 
-        if (number >= 1 && number <= todos.size()) {
-            todos.erase(todos.begin() + (number -1));
+        if (number == 0) {
+            std::cout << "Loeschen abgebrochen.\n";
+            return;
+        }
+        
+        if (number <= todos.size()) {
+            todos.erase(todos.begin() + (number - 1));
             std::cout << "Aufgabe wurde geloescht.\n";
 
-            show_todos(todos);
+            if (todos.empty()) {
+                std::cout << "Keine Aufgaben mehr vorhanden.\n";
+                return;
+            }
         } else {
             std::cout << "Ungueltige Aufgaben-Nr.\n";
         }
-        std::cout << "bitte gebe gewünschte Nummer der Aufgabe ein: ";
-        std::cin >> number;
     }
 }
 
@@ -263,37 +270,47 @@ int main() {
         std::cout << "5. Anleitung anzeigen\n";
         std::cout << "6. Beenden\n";
         std::cout << "Menue auswahl: ";
-        std::cin >> menu;
+        
+        if (!(std::cin >> menu)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+            std::cout << "Ungueltige Eingabe, Bitte eine Zahl eingeben!\n";
+            continue;
+        }
 
-        switch (menu) {
-            case 1:
-                todos_add(todos);
-                break;
+        if (menu >= 1 && menu <= 6) {
+            switch (menu) {
+                case 1:
+                    todos_add(todos);
+                    break;
             
-            case 2:
-                show_todos(todos);
-                break;
+                case 2:
+                    show_todos(todos);
+                    break;
             
-            case 3:
-                todos_done(todos);
-                break;
+                case 3:
+                    todos_done(todos);
+                    break;
             
-            case 4:
-                todos_delete(todos);
-                break;
+                case 4:
+                    todos_delete(todos);
+                    break;
 
-            case 5:
-                show_info();
-                break;
+                case 5:
+                    show_info();
+                    break;
 
-            case 6:
-                todos_save(todos);
-                std::cout << "Programm wird beendet.\n";
-                break;
+                case 6:
+                    todos_save(todos);
+                    std::cout << "Programm wird beendet.\n";
+                    break;
             
-            default:
-                std::cout << "ungueltige Auswahl.\n";
-                break;
+                default:
+                    std::cout << "ungueltige Auswahl.\n";
+                    break;
+            }
+        } else {
+            std::cout << "Ungueltige Auswahl. Bitte 1 bis 6 eingeben!\n";
         }
     }
 }
